@@ -1,0 +1,68 @@
+/* Tokens de docs/DESIGN.md */
+:root {
+  color-scheme: dark;
+
+  /* Colores */
+  --color-blurple: #5865f2;
+  --color-dark-blurple: #3442d9;
+  --color-snow: #ffffff;
+  --color-fog: #babcd9;
+  --color-greyple: #99aab5;
+  --color-dim-grey: #50555f;
+  --color-not-quite-black: #23272a;
+  --color-dark-charcoal: #2c2f33;
+  --color-spring-green: #57f287;
+  --color-vivid-cerulean: #00b0f4;
+  --color-ember-orange: #fda220;
+  --color-fuchsia: #eb459e;
+  --color-ekko-red: #de2761;
+
+  /* Superficies */
+  --surface-page: #0e0f2d;
+  --surface-page-glow: #1a1c4a;
+  --surface-panel: #23272a;
+  --surface-raised: #2c2f33;
+  --overlay-hover: rgba(255, 255, 255, 0.08);
+  --overlay-backdrop: rgba(5, 6, 20, 0.5);
+
+  /* Color de cada porción y de su texto */
+  --slice-1: var(--color-blurple);
+  --slice-1-ink: var(--color-snow);
+  --slice-2: var(--color-spring-green);
+  --slice-2-ink: var(--surface-page);
+  --slice-3: var(--color-vivid-cerulean);
+  --slice-3-ink: var(--surface-page);
+  --slice-4: var(--color-ember-orange);
+  --slice-4-ink: var(--surface-page);
+  --slice-5: var(--color-fuchsia);
+  --slice-5-ink: var(--surface-page);
+  --slice-6: var(--color-ekko-red);
+  --slice-6-ink: var(--color-snow);
+
+  /* Tipografía */
+  --font-display: "Nunito", ui-rounded, system-ui, sans-serif;
+  --font-body: "Nunito", ui-rounded, system-ui, sans-serif;
+  --text-body: 16px;
+  --leading-body: 1.5;
+  --text-body-lg: 20px;
+  --text-heading-sm: 36px;
+  --text-display: 61px;
+  --tracking-body: 0.013em;
+  --tracking-button: 0.016em;
+  --tracking-heading: -0.01em;
+
+  /* Espacios */
+  --spacing-4: 4px;
+  --spacing-8: 8px;
+  --spacing-12: 12px;
+  --spacing-16: 16px;
+  --spacing-24: 24px;
+  --spacing-36: 36px;
+  --spacing-48: 48px;
+
+  /* Radios */
+  --radius-buttons: 12px;
+  --radius-cards: 16px;
+  --radius-panels: 24px;
+  --radius-pills: 104px;
+}

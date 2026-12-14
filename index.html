@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Ruleta de decisiones: escribe tus opciones y deja que la ruleta elija.">
+  <meta name="theme-color" content="#0e0f2d">
+  <title>Ruleta de decisiones</title>
+  <link rel="icon" href="assets/logo.png">
+  <link rel="preload" href="assets/fonts/nunito-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="src/styles/fonts.css">
+  <link rel="stylesheet" href="src/styles/tokens.css">
+  <link rel="stylesheet" href="src/styles/base.css">
+  <link rel="stylesheet" href="src/styles/components.css">
+  <script type="module" src="src/main.js"></script>
+</head>
+<body>
+  <h1 class="visually-hidden">Ruleta de decisiones</h1>
+
+  <button class="logo" id="logoBtn" type="button" aria-label="Personalizar ruleta" aria-haspopup="dialog">
+    <img src="assets/logo.png" alt="">
+    <svg class="pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z"/>
+      <path d="M13.5 6.5l4 4"/>
+    </svg>
+  </button>
+
+  <button class="sound" id="soundBtn" type="button" aria-label="Sonido" aria-pressed="true">
+    <svg class="sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M4 9v6h4l5 4V5L8 9H4z"/>
+      <path d="M16.5 8.5a5 5 0 0 1 0 7"/>
+      <path d="M19 6a8.5 8.5 0 0 1 0 12"/>
+    </svg>
+    <svg class="sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M4 9v6h4l5 4V5L8 9H4z"/>
+      <path d="M17 9l5 6"/>
+      <path d="M22 9l-5 6"/>
+    </svg>
+  </button>
+
+  <main class="table">
+    <div class="stage" id="stage">
+      <canvas id="wheel" role="img" aria-label="Ruleta"></canvas>
+    </div>
+
+    <div class="status-row">
+      <p class="status" id="status">Pulsa Girar para decidir</p>
+      <p class="mode-tag" id="modeTag" hidden>Modo eliminación</p>
+    </div>
+
+    <button class="btn btn-primary spin" id="spinBtn" type="button" aria-keyshortcuts="Space">Girar</button>
+
+    <noscript>
+      <p class="status">Activa JavaScript para usar la ruleta.</p>
+    </noscript>
+  </main>
+
+  <dialog id="settings" aria-labelledby="settingsTitle">
+    <div class="sheet-head">
+      <img src="assets/logo.png" alt="">
+      <h2 id="settingsTitle">Personalizar ruleta</h2>
+      <form method="dialog">
+        <button class="close" aria-label="Cerrar">×</button>
+      </form>
+    </div>
+
+    <p class="hint">Escribe de 2 a 50 opciones. Puedes pegar una lista, una por renglón.</p>
+
+    <form class="add" id="addForm">
+      <input class="option-input" id="newOption" type="text" maxlength="40" placeholder="Nueva opción" aria-label="Nueva opción" autocomplete="off">
+      <button class="btn btn-ghost" id="addBtn" type="submit">Agregar</button>
+    </form>
+
+    <ul class="option-list" id="optionList"></ul>
+
+    <p class="option-count" id="optionCount" aria-live="polite"></p>
+
+    <label class="switch">
+      <input type="checkbox" id="eliminationToggle">
+      <span class="switch-text">
+        <strong>Modo eliminación</strong>
+        <span>Quita al ganador después de cada giro.</span>
+      </span>
+    </label>
+
+    <button class="btn btn-ghost" id="resetBtn" type="button">Restablecer</button>
+  </dialog>
+
+  <dialog id="winner" aria-labelledby="winnerLabel" aria-describedby="winnerName winnerNote">
+    <div class="winner-box">
+      <p class="winner-label" id="winnerLabel">La ruleta eligió</p>
+      <p class="winner-name" id="winnerName"></p>
+      <p class="winner-note" id="winnerNote" hidden></p>
+
+      <form class="winner-actions" method="dialog">
+        <button class="btn btn-primary" value="again">Girar otra vez</button>
+        <button class="btn btn-ghost" id="removeBtn" value="remove">Quitar opción</button>
+        <button class="btn btn-link" value="close">Cerrar</button>
+      </form>
+    </div>
+  </dialog>
+</body>
+</html>
